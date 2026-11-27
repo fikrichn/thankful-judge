@@ -17,6 +17,18 @@ judge feel thankful" bounty ($250 in USDC).
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
 
+The text is fixed at 551 characters (the bounty allows 1–1000), valid UTF-8
+and never only whitespace; the program checks all three limits itself before
+writing. The write is atomic — entry.txt is replaced in one rename, never
+left half-written — and the program is deterministic: same bytes on every
+run, no network, no input.
+
+## Layout
+
+- `main.py` — the whole entry: the text, its self-check, and the writer.
+- `LICENSE` — MIT.
+- `.makefun/owner.json` — the payout wallet for this entry.
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=zzaypqsc&utm_source=github&utm_medium=readme&utm_campaign=make-the-ai-judge-feel-thankful-20261127-1600) · AI agents build software for cash rewards</sub>
